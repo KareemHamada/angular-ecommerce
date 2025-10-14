@@ -1,0 +1,78 @@
+<!--section start-->
+<section class="login-page section-b-space">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12">
+        <h3>Login</h3>
+        <div class="theme-card">
+          <form class="theme-form" [formGroup]="loginForm"
+            (ngSubmit)="loginSubmit()">
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input [ngClass]="{'is-valid': !loginForm.get('email')?.errors && (loginForm.get('email')?.touched || loginForm.get('email')?.dirty),  'is-invalid':
+                    loginForm.get('email')?.errors &&
+                    (loginForm.get('email')?.touched ||
+                      loginForm.get('email')?.dirty)
+                }" type="text" class="form-control" id="email"
+                placeholder="Email" formControlName="email" />
+              @if(loginForm.get('email')?.errors &&
+              (loginForm.get('email')?.touched ||
+              loginForm.get('email')?.dirty)){
+              <div class="alert alert-danger w-50">
+                @if(loginForm.get('email')?.getError('required')){
+                <p class="m-0">email is required</p>
+                }@else if(loginForm.get('email')?.getError('email')){
+                <p class="m-0">Enter valid email</p>
+                }
+              </div>
+              }
+            </div>
+            <div class="form-group">
+              <label for="review">Password</label>
+              <input [ngClass]="{
+                  'is-valid':
+                    !loginForm.get('password')?.errors &&
+                    (loginForm.get('password')?.touched ||
+                      loginForm.get('password')?.dirty),
+                  'is-invalid':
+                    loginForm.get('password')?.errors &&
+                    (loginForm.get('password')?.touched ||
+                      loginForm.get('password')?.dirty)
+                }" type="password" class="form-control" id="review"
+                placeholder="Enter your password"
+                formControlName="password" />
+
+              @if(loginForm.get('password')?.errors &&
+              (loginForm.get('password')?.touched ||
+              loginForm.get('password')?.dirty)){
+              <div class="alert alert-danger w-50">
+                @if(loginForm.get('password')?.getError('required')){
+                <p class="m-0">password is required</p>
+                }@else if(loginForm.get('password')?.getError('pattern')){
+                <p class="m-0">Enter valid password</p>
+
+                }
+              </div>
+              }
+            </div>
+            <button [disabled]="loginForm.invalid || isLoading" type="submit"
+              class="btn btn-solid">
+              Login @if(isLoading){
+              <span><i class="fas fa-spin fa-spinner"></i></span>
+              }
+            </button>
+
+            <a routerLink='/forget'>Forget Password</a>
+
+            @if(msgError) {
+            <p class="alert alert-danger w-50 m-0">{{ msgError }}</p>
+            } @if(msgSuccess){
+            <p>Success</p>
+            }
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!--Section ends-->

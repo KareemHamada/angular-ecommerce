@@ -1,0 +1,196 @@
+<!-- Home slider -->
+<section class="p-0">
+  <div class="slide-1 home-slider">
+    <div>
+      <img style="width: 100%;"
+        src="./assets/images/img1.avif"
+        alt=""
+        class="bg-img blur-up lazyload"
+      />
+    </div>
+    <div>
+      <img style="width: 100%;"
+        src="./assets/images/img2.avif"
+        alt=""
+        class="bg-img blur-up lazyload"
+      />
+    </div>
+    <div>
+      <img style="width: 100%;"
+        src="./assets/images/img3.avif"
+        alt=""
+        class="bg-img blur-up lazyload"
+      />
+    </div>
+    <div>
+      <img style="width: 100%;"
+        src="./assets/images/img4.avif"
+        alt=""
+        class="bg-img blur-up lazyload"
+      />
+    </div>
+    <div>
+      <img style="width: 100%;"
+        src="./assets/images/img5.avif"
+        alt=""
+        class="bg-img blur-up lazyload"
+      />
+    </div>
+    <div>
+      <img style="width: 100%;"
+        src="./assets/images/img6.avif"
+        alt=""
+        class="bg-img blur-up lazyload"
+      />
+    </div>
+  </div>
+</section>
+<!-- Home slider end -->
+
+<!-- Paragraph-->
+<div class="title1 section-t-space">
+  <h2 class="title-inner1">Popular Products</h2>
+</div>
+<!-- Paragraph end -->
+<!-- section start -->
+<section class="section-b-space ratio_asos mt-0 pt-0">
+  <input [(ngModel)]="text" type="search" placeholder="search by name ..." class="form-control w-50 mx-auto my-2" />
+  <div class="collection-wrapper">
+    <div class="container">
+      <div class="row">
+        <div class="collection-content col">
+          <div class="page-main-content">
+            <div class="row">
+              <div class="col-sm-12">
+                <div class="collection-product-wrapper">
+                  <div class="product-wrapper-grid">
+                    <div class="row margin-res">
+                      @for(product of productsList.slice(0,12) | search : text; track product.id){
+                      <div class="col-xl-3 col-6 col-grid-box">
+                        <div class="product-box">
+                          <div class="img-wrapper">
+                            <div class="front">
+                              <a [routerLink]="['/details',product.id]"
+                                ><img
+                                  [src]="product.imageCover"
+                                  class="img-fluid blur-up lazyload bg-img"
+                                  [alt]="product.title"
+                              /></a>
+                            </div>
+                            <div class="back">
+                              <a [routerLink]="['/details',product.id]"
+                                ><img
+                                  [src]="product.imageCover"
+                                  class="img-fluid blur-up lazyload bg-img"
+                                  [alt]="product.title"
+                              /></a>
+                            </div>
+                            <div class="cart-info cart-wrap">
+                              <button
+                                data-toggle="modal"
+                                data-target="#addtocart"
+                                title="Add to cart"
+                                (click)="addToCart(product.id)"
+                              >
+                                <i class="ti-shopping-cart"></i>
+                              </button>
+                              <a
+                                href="javascript:void(0)"
+                                title="Add to Wishlist"
+                                ><i class="ti-heart" aria-hidden="true"></i
+                              ></a>
+                              <a
+                                href="#"
+                                data-toggle="modal"
+                                data-target="#quick-view"
+                                title="Quick View"
+                                ><i class="ti-search" aria-hidden="true"></i
+                              ></a>
+                              <a href="compare.html" title="Compare"
+                                ><i class="ti-reload" aria-hidden="true"></i
+                              ></a>
+                            </div>
+                          </div>
+                          <div class="product-detail">
+                            <div>
+                              <div class="rating">
+                                @for(num of
+                                [1,2,3,4,5].slice(0,product.ratingsAverage);
+                                track $index){
+                                <i class="fa fa-star text-warning"></i>
+                                } @if(product.ratingsAverage %2 !== 0){
+                                <i
+                                  class="fa-solid fa-star-half-stroke text-warning"
+                                ></i>
+                                }
+                                {{ product.ratingsAverage }}
+                              </div>
+
+                              <a href="product-page(no-sidebar).html">
+                                <h6>
+                                  {{ product.title.split(" ", 2).join(" ") }}
+                                </h6>
+                              </a>
+                              <h4>{{ product.price }} EGP</h4>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      }
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- section End -->
+
+<!-- blog section -->
+<div class="container">
+  <div class="row">
+    <div class="col">
+      <div class="title1 section-t-space">
+        <h2 class="title-inner1">Shop Popular Categories</h2>
+        <p>Category Count: {{ categoriesList.length }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+<section class="blog p-t-0 ratio2_3">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="slide-3 no-arrow">
+          @for (category of categoriesList; track category._id){
+          <div class="col-md-12">
+            <a>
+              <div class="classic-effect">
+                <div>
+                  <img
+                    [src]="category.image"
+                    class="img-fluid blur-up lazyload bg-img category-image"
+                    [alt]="category.name"
+                  />
+                </div>
+              </div>
+            </a>
+            <div class="blog-details">
+              <a href="#">
+                <p>{{ category.name }}</p>
+              </a>
+              <hr class="style1" />
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- blog section end -->

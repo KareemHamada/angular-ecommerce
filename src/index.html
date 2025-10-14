@@ -1,13 +1,39 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <title>Ecommerce</title>
-  <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="multikart">
+    <meta name="keywords" content="multikart">
+    <meta name="author" content="multikart">
+    <link rel="icon" href="assets/images/favicon/1.png" type="image/x-icon">
+    <link rel="shortcut icon" href="assets/images/favicon/1.png" type="image/x-icon">
+    <title>Multikart</title>
+
+    <!--Google font-->
+    <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700,900" rel="stylesheet">
 </head>
 <body>
+
   <app-root></app-root>
+  
+    <script>
+      $(window).on('load', function () {
+          setTimeout(function () {
+              $('#exampleModal').modal('show');
+          }, 2500);
+      });
+      function openSearch() {
+          document.getElementById("search-overlay").style.display = "block";
+      }
+
+      function closeSearch() {
+          document.getElementById("search-overlay").style.display = "none";
+      }
+  </script>
+
 </body>
+
 </html>

@@ -1,0 +1,135 @@
+<!--section start-->
+<section class="register-page section-b-space">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <h3>create account</h3>
+                <div class="theme-card">
+                    <form class="theme-form" [formGroup]="registerForm" (ngSubmit)="registerSubmit()">
+                        <div class="form-row">
+                            <div class="col-md-6">
+                                <label for="name">Name</label>
+                                <input [ngClass]="{
+                                    'is-valid' : !registerForm.get('name')?.errors && (registerForm.get('name')?.touched || registerForm.get('name')?.dirty),
+                                    'is-invalid' : registerForm.get('name')?.errors && (registerForm.get('name')?.touched || registerForm.get('name')?.dirty)
+                                    }" type="text" class="form-control" id="name" placeholder="Name"
+                                    formControlName="name">
+
+                                @if(registerForm.get('name')?.errors && (registerForm.get('name')?.touched || registerForm.get('name')?.dirty)){
+                                <div class="alert alert-danger w-50">
+                                    @if(registerForm.get('name')?.getError('required')){
+                                    <p class="m-0">Name is required</p>
+                                    }@else if(registerForm.get('name')?.getError('minlength')){
+                                    <p class="m-0">Name should be more than or equal 3 chars</p>
+
+                                    }@else if(registerForm.get('name')?.getError('maxlength')){
+                                    <p class="m-0">Name should be less than or equal 20 chars</p>
+
+                                    }
+                                </div>
+                                }
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email">Email</label>
+                                <input [ngClass]="{
+                                    'is-valid' : !registerForm.get('email')?.errors && (registerForm.get('email')?.touched || registerForm.get('email')?.dirty),
+                                    'is-invalid' : registerForm.get('email')?.errors && (registerForm.get('email')?.touched || registerForm.get('email')?.dirty)
+                                    }" type="email" class="form-control" id="email" placeholder="Email"
+                                    formControlName="email">
+
+                                @if(registerForm.get('email')?.errors && (registerForm.get('email')?.touched ||
+                                registerForm.get('email')?.dirty)){
+                                <div class="alert alert-danger w-50">
+                                    @if(registerForm.get('email')?.getError('required')){
+                                    <p class="m-0">email is required</p>
+                                    }@else if(registerForm.get('email')?.getError('email')){
+                                    <p class="m-0">Enter valid email</p>
+
+                                    }
+                                </div>
+                                }
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-6">
+                                <label for="password">Password</label>
+                                <input [ngClass]="{
+                                    'is-valid' : !registerForm.get('password')?.errors && (registerForm.get('password')?.touched || registerForm.get('password')?.dirty),
+                                    'is-invalid' : registerForm.get('password')?.errors && (registerForm.get('password')?.touched || registerForm.get('password')?.dirty)
+                                    }" type="password" class="form-control" id="password"
+                                    placeholder="Enter your password" formControlName="password">
+                                @if(registerForm.get('password')?.errors && (registerForm.get('password')?.touched ||
+                                registerForm.get('password')?.dirty)){
+                                <div class="alert alert-danger w-50">
+                                    @if(registerForm.get('password')?.getError('required')){
+                                    <p class="m-0">password is required</p>
+                                    }@else if(registerForm.get('password')?.getError('pattern')){
+                                    <p class="m-0">Enter valid password</p>
+
+                                    }
+                                </div>
+                                }
+                            </div>
+                            <div class="col-md-6">
+                                <label for="rePassword">rePassword</label>
+                                <input [ngClass]="{
+                                    'is-valid' : !registerForm.get('rePassword')?.errors && (registerForm.get('rePassword')?.touched || registerForm.get('rePassword')?.dirty),
+                                    'is-invalid' : registerForm.get('rePassword')?.errors && (registerForm.get('rePassword')?.touched || registerForm.get('rePassword')?.dirty)
+                                    }" type="password" class="form-control" id="rePassword"
+                                    placeholder="Enter your confirmation password" formControlName="rePassword">
+
+                                @if(registerForm.getError('mismatch') && (registerForm.get('rePassword')?.touched ||
+                                registerForm.get('rePassword')?.dirty)){
+                                <p class="alert alert-danger w-50 m-0">Password confirmation is incorrect</p>
+                                }
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-6">
+                                <label for="phone">Phone</label>
+                                <input [ngClass]="{
+                                    'is-valid' : !registerForm.get('phone')?.errors && (registerForm.get('phone')?.touched || registerForm.get('phone')?.dirty),
+                                    'is-invalid' : registerForm.get('phone')?.errors && (registerForm.get('phone')?.touched || registerForm.get('phone')?.dirty)
+                                    }" type="tel" class="form-control" id="phone" placeholder="Enter your phone"
+                                    formControlName="phone">
+
+                                @if(registerForm.get('phone')?.errors && (registerForm.get('phone')?.touched ||
+                                registerForm.get('phone')?.dirty)){
+                                <div class="alert alert-danger w-50">
+                                    @if(registerForm.get('phone')?.getError('required')){
+                                    <p class="m-0">phone is required</p>
+                                    }@else if(registerForm.get('phone')?.getError('pattern')){
+                                    <p class="m-0">Enter valid phone</p>
+
+                                    }
+                                </div>
+                                }
+                            </div>
+                            <div class="col-md-6">
+
+                            </div>
+                            <button [disabled]="registerForm.invalid || isLoading" type="submit"
+                                class="btn btn-solid">Register
+
+                                @if(isLoading){
+                                <span><i class="fas fa-spin fa-spinner"></i></span>
+                                }
+                            </button>
+
+                        </div>
+
+                        @if(msgError)
+                        {
+                        <p class="alert alert-danger w-50 m-0">{{msgError}}</p>
+                        }
+
+                        @if(msgSuccess){
+                        <p>Success</p>
+                        }
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!--Section ends-->

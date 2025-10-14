@@ -1,0 +1,103 @@
+    <!-- breadcrumb start -->
+    <div class="breadcrumb-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="page-title">
+                        <h2>product</h2>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <nav aria-label="breadcrumb" class="theme-breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="">Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">product</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- breadcrumb End -->
+
+@if(detailsProdcut){
+    
+    <!-- section start -->
+    <section>
+        <div class="collection-wrapper">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="product-slick">
+                            <div><img [src]="detailsProdcut.imageCover" [alt]="detailsProdcut.title"
+                                    class="img-fluid blur-up lazyload image_zoom_cls-0"></div>
+   
+                        </div>
+                        <div class="row">
+                       
+                        </div>
+                    </div>
+                    <div class="col-lg-6 rtl-text">
+                        <div class="product-right">
+                            <h2 class="mb-0">{{detailsProdcut.title}}</h2>
+                            <h5 class="mb-2">{{detailsProdcut.category.name | uppercase}}</h5>
+                            <h3>{{detailsProdcut.price}}</h3>
+                           
+                            <div class="product-description border-product">
+                                <h6 class="product-title size-text"><span><a href="" data-toggle="modal"
+                                            data-target="#sizemodal">
+                                        <div class="rating">
+                                @for(num of
+                                [1,2,3,4,5].slice(0,detailsProdcut.ratingsAverage);
+                                track $index){
+                                <i class="fa fa-star text-warning"></i>
+                                } @if(detailsProdcut.ratingsAverage % 2 !== 0){
+                                <i
+                                  class="fa-solid fa-star-half-stroke text-warning"
+                                ></i>
+                                }
+                                {{ detailsProdcut.ratingsAverage }}
+                              </div>
+                            </a></span></h6>
+                                <div class="modal fade" id="sizemodal" tabindex="-1" role="dialog"
+                                    aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog modal-dialog-centered" role="document">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="exampleModalLabel">Sheer Straight Kurta</h5>
+                                                <button type="button" class="close" data-dismiss="modal"
+                                                    aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                                            </div>
+                                            <div class="modal-body"><img src="" alt=""
+                                                    class="img-fluid blur-up lazyload"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <h6 class="product-title">quantity</h6>
+                                <div class="qty-box">
+                                    <div class="input-group"><span class="input-group-prepend"><button type="button"
+                                                class="btn quantity-left-minus" data-type="minus" data-field=""><i
+                                                    class="ti-angle-left"></i></button> </span>
+                                        <input type="text" name="quantity" class="form-control input-number" value="1">
+                                        <span class="input-group-prepend"><button type="button"
+                                                class="btn quantity-right-plus" data-type="plus" data-field=""><i
+                                                    class="ti-angle-right"></i></button></span></div>
+                                </div>
+                            </div>
+                            <div class="product-buttons"><a href="#" data-toggle="modal" data-target="#addtocart"
+                                    class="btn btn-solid">add to cart</a> <a href="#" class="btn btn-solid">buy now</a>
+                            </div>
+                            <div class="border-product">
+                                <h6 class="product-title">product details</h6>
+                                <p>{{detailsProdcut.description}}</p>
+                            </div>
+                           
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Section ends -->
+}

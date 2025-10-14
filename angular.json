@@ -25,9 +25,31 @@
               "src/assets"
             ],
             "styles": [
-              "src/styles.css"
+              "node_modules/ngx-spinner/animations/ball-fall.css",
+              "./node_modules/@fortawesome/fontawesome-free/css/all.min.css",
+              "./src/styles.css",
+              "./src/assets/css/bootstrap.css",
+              "./src/assets/css/fontawesome.css",
+              "./src/assets/css/slick.css",
+              "./src/assets/css/slick-theme.css",
+              "./src/assets/css/animate.css",
+              "./src/assets/css/themify-icons.css",
+              "./src/assets/css/color1.css"
             ],
-            "scripts": [],
+            "scripts": [
+              "./src/assets/js/jquery-3.3.1.min.js",
+              "./src/assets/js/jquery-ui.min.js",
+              "./src/assets/js/jquery.exitintent.js",
+              "./src/assets/js/exit.js",
+              "./src/assets/js/popper.min.js",
+              "./src/assets/js/bootstrap.js",
+              "./src/assets/js/slick.js",
+              "./src/assets/js/menu.js",
+              "./src/assets/js/lazysizes.min.js",
+              "./src/assets/js/bootstrap-notify.min.js",
+              "./src/assets/js/fly-cart.js",
+              "./src/assets/js/script.js"
+            ],
             "server": "src/main.server.ts",
             "prerender": true,
             "ssr": {
